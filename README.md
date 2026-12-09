@@ -13,8 +13,8 @@ The other combinations are maintained in separate branches:
 | Branch | Loader | Minecraft | Java | Requirements |
 |---|---|---|---|---|
 | `1.21.1-fabric` (this branch) | Fabric Loader | 1.21.1 | 21 | [Fabric API](https://modrinth.com/mod/fabric-api) |
-| `1.21.1-neoforge` | NeoForge 21.1.x | 1.21.1 | 21 | вЂ” |
-| `26.1.2-neoforge` | NeoForge 26.1.x | 26.1.2 | 25 | вЂ” |
+| `1.21.1-neoforge` | NeoForge 21.1.x | 1.21.1 | 21 | РІР‚вЂќ |
+| `26.1.2-neoforge` | NeoForge 26.1.x | 26.1.2 | 25 | РІР‚вЂќ |
 | `26.1.2-fabric` | Fabric Loader | 26.1.2 | 25 | [Fabric API](https://modrinth.com/mod/fabric-api) |
 
 ## Features
@@ -56,17 +56,10 @@ The default keybinds are `I` for the Item Editor, `N` for the NBT Editor and `R`
 - An italic toggle in the item editor: control whether renamed items render in italics
 - Fixed item characteristics (renaming, enchantments, attributes and more) that broke with the component migration
 
-## Publishing checklist
-
-If you fork or reuse this project, remember to:
-
-1. Replace the `contact` URLs in `fabric/src/main/resources/fabric.mod.json` with your own repository links.
-2. Adjust `mod_version` in `gradle.properties` before tagging a release.
-
 ## Credits
 
-- **skyecodes** вЂ” original [IBE Editor](https://github.com/skyecodes/IBE-Editor), including the bundled GUAPI and Data Bindings libraries
-- **Emex** вЂ” logo
+- **skyecodes** РІР‚вЂќ original [IBE Editor](https://github.com/skyecodes/IBE-Editor), including the bundled GUAPI and Data Bindings libraries
+- **Emex** РІР‚вЂќ logo
 
 ## License
 
