@@ -1,0 +1,128 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.147'
+}
+
+version = mod_version
+group = maven_group
+base.archivesName = 'IBEEditor-1.21.1-neoforge'
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+    withSourcesJar()
+}
+
+sourceSets {
+    main {
+        java.srcDirs = ['common/src/main/java', 'neoforge/src/main/java']
+        resources.srcDirs = ['common/src/main/resources', 'neoforge/src/main/resources']
+        resources.exclude 'ibeeditor.accesswidener', 'META-INF/mods.toml', 'pack.mcmeta'
+    }
+}
+
+neoForge {
+    version = project.neoforge_version
+    neoFormRuntime {
+        enableCache = true
+    }
+    accessTransformers.from('neoforge/src/main/resources/META-INF/accesstransformer.cfg')
+    runs {
+        client { client() }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+    }
+    mods {
+        ibeeditor { sourceSet sourceSets.main }
+    }
+    unitTest {
+        enable()
+        testedMod = mods.ibeeditor
+    }
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('META-INF/neoforge.mods.toml') { expand version: project.version }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+    options.compilerArgs += ['-Xmaxerrs', '2000']
+}
+
+jar {
+    from('LICENSE') {
+        rename { "${it}_${project.base.archivesName.get()}" }
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation "net.neoforged:testframework:${project.neoforge_version}"
+    testImplementation platform('org.junit:junit-bom:5.10.2')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+    maxHeapSize = '2g'
+    testLogging {
+        events 'failed', 'skipped'
+        exceptionFormat 'full'
+    }
+}
+
+sourceSets {
+    smokeTest {
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+        output.resourcesDir = layout.buildDirectory.dir('classes/java/smokeTest')
+    }
+}
+
+configurations {
+    smokeTestImplementation.extendsFrom implementation
+    smokeTestRuntimeOnly.extendsFrom runtimeOnly
+}
+
+neoForge {
+    addModdingDependenciesTo sourceSets.smokeTest
+    mods {
+        ibeeditor_smoketest { sourceSet sourceSets.smokeTest }
+    }
+    runs {
+        smokeClient {
+            client()
+            sourceSet = sourceSets.smokeTest
+            loadedMods = [mods.ibeeditor, mods.ibeeditor_smoketest]
+            gameDirectory = file('run-smoke')
+            programArguments.addAll('--width', '1280', '--height', '720')
+        }
+        smokeServer {
+            server()
+            sourceSet = sourceSets.smokeTest
+            loadedMods = [mods.ibeeditor, mods.ibeeditor_smoketest]
+            gameDirectory = file('run-smoke-server')
+            systemProperty 'neoforge.gameTestServer', 'true'
+            programArgument '--nogui'
+        }
+    }
+    unitTest { loadedMods = [mods.ibeeditor] }
+}
+
+tasks.register('runSmokeClientCheck') {
+    dependsOn 'runSmokeClient'
+    doLast {
+        def results = file('run-smoke/smoke-results.txt')
+        if (!results.exists() || results.readLines().findAll { !it.isBlank() }.last() != 'PASS') {
+            throw new GradleException('Client smoke test failed; inspect run-smoke/logs/latest.log')
+        }
+    }
+}
