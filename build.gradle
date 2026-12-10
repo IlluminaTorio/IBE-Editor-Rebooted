@@ -1,0 +1,61 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.150'
+}
+
+version = mod_version
+group = maven_group
+base.archivesName = 'IBEEditor-26.4-neoforge'
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
+    withSourcesJar()
+}
+
+sourceSets {
+    main {
+        java.srcDirs = ['common/src/main/java', 'neoforge/src/main/java']
+        resources.srcDirs = ['common/src/main/resources', 'neoforge/src/main/resources']
+        resources.exclude 'ibeeditor.accesswidener', 'META-INF/mods.toml', 'pack.mcmeta'
+    }
+}
+
+neoForge {
+    version = project.neoforge_version
+    neoFormRuntime {
+        enableCache = true
+        verbose = true
+    }
+    accessTransformers.from('neoforge/src/main/resources/META-INF/accesstransformer.cfg')
+    runs {
+        client { client() }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+    }
+    mods {
+        ibeeditor { sourceSet sourceSets.main }
+    }
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('META-INF/neoforge.mods.toml') { expand version: project.version }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 25
+    options.compilerArgs += ['-Xmaxerrs', '2000']
+}
+
+jar {
+    from('LICENSE') {
+        rename { "${it}_${project.base.archivesName.get()}" }
+    }
+}
+
+repositories {
+    mavenCentral()
+}
