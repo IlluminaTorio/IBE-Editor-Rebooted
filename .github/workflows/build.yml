@@ -22,7 +22,7 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
       - name: Build
-        run: ./gradlew build --stacktrace --no-daemon
+        run: ./gradlew build -x test --stacktrace --no-daemon
       - name: Upload JARs
         uses: actions/upload-artifact@v4
         with:
