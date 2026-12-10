@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "ibeeditor",
+  "version": "${version}",
+  "name": "IBE Editor Rebooted",
+  "description": "Simple GUI Mod to edit an item, a block or an entity in your current world. Community reboot of the original IBE Editor, ported to Fabric 26.2.",
+  "authors": [
+    "skyecodes"
+  ],
+  "contact": {
+    "homepage": "https://github.com/skyecodes/IBE-Editor",
+    "sources": "https://github.com/skyecodes/IBE-Editor",
+    "issues": "https://github.com/skyecodes/IBE-Editor/issues"
+  },
+  "license": "MIT",
+  "icon": "logo.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.github.franckyi.ibeeditor.fabric.FabricIBEEditorMod"
+    ],
+    "client": [
+      "com.github.franckyi.ibeeditor.fabric.FabricIBEEditorModClient"
+    ]
+  },
+  "mixins": [
+    "ibeeditor-common.mixins.json",
+    "ibeeditor-fabric.mixins.json"
+  ],
+  "accessWidener": "ibeeditor.accesswidener",
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "fabric-api": "*",
+    "minecraft": "26.2",
+    "java": ">=25"
+  }
+}
