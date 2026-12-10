@@ -1,0 +1,121 @@
+plugins {
+    id 'java-library'
+    id 'fabric-loom' version '1.19.7'
+}
+
+version = mod_version
+group = maven_group
+base.archivesName = 'IBEEditor-26.3-fabric'
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
+    withSourcesJar()
+}
+
+sourceSets {
+    main {
+        java.srcDirs = ['common/src/main/java', 'fabric/src/main/java']
+        resources.srcDirs = ['common/src/main/resources', 'fabric/src/main/resources']
+    }
+    smokeTest {
+        compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+        runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
+    }
+}
+
+loom {
+    accessWidenerPath = file('fabric/src/main/resources/ibeeditor.accesswidener')
+    mods {
+        ibeeditor { sourceSet sourceSets.main }
+        ibeeditor_smoketest { sourceSet sourceSets.smokeTest }
+    }
+    runs {
+        client { client() }
+        server { server() }
+        smokeClient {
+            client()
+            source sourceSets.smokeTest
+            runDir 'run-smoke'
+            programArgs '--width', '1280', '--height', '720'
+        }
+        smokeServer {
+            server()
+            source sourceSets.smokeTest
+            runDir 'run-smoke-server'
+        }
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+}
+
+processResources {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand version: project.version }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 25
+    options.compilerArgs += ['-Xmaxerrs', '2000']
+}
+
+tasks.withType(Jar).configureEach {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+jar {
+    from('LICENSE') {
+        rename { "${it}_${project.base.archivesName.get()}" }
+    }
+}
+
+
+tasks.named('runSmokeServer') {
+    doFirst {
+        ['world', 'world_nether', 'world_the_end'].each { d ->
+            def dir = file("run-smoke-server/" + d)
+            if (dir.exists()) dir.deleteDir()
+        }
+        file('run-smoke-server/eula.txt').text = 'eula=true'
+        def results = file('run-smoke-server/smoke-results.txt')
+        if (results.exists()) results.delete()
+    }
+}
+
+tasks.register('runSmokeServerCheck') {
+    dependsOn 'runSmokeServer'
+    doLast {
+        def results = file('run-smoke-server/smoke-results.txt')
+        if (!results.exists() || results.readLines().findAll { !it.isBlank() }.last() != 'PASS') {
+            throw new GradleException('Server smoke test failed; inspect run-smoke-server/logs/latest.log')
+        }
+    }
+}
+
+tasks.named('runSmokeClient') {
+    doFirst {
+        def results = file('run-smoke/smoke-results.txt')
+        if (results.exists()) results.delete()
+        def shots = file('run-smoke/screenshots')
+        if (shots.exists()) shots.deleteDir()
+    }
+}
+
+tasks.register('runSmokeClientCheck') {
+    dependsOn 'runSmokeClient'
+    doLast {
+        def results = file('run-smoke/smoke-results.txt')
+        if (!results.exists() || results.readLines().findAll { !it.isBlank() }.last() != 'PASS') {
+            throw new GradleException('Client smoke test failed; inspect run-smoke/logs/latest.log')
+        }
+    }
+}
