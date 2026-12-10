@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.github.franckyi.ibeeditor.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "AbstractContainerScreenMixin",
+    "CreativeModeInventoryScreenMixin",
+    "EditBoxMixin",
+    "MultiLineEditBoxMixin",
+    "MultilineTextFieldMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
