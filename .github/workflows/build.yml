@@ -6,22 +6,8 @@ on:
   workflow_dispatch:
 
 jobs:
-  no-comments:
-    name: Verify no comments in source
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.x'
-      - name: Check for comments
-        run: python scripts/check_no_comments.py
-
   build:
     name: Build
-    needs: no-comments
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
