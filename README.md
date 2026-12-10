@@ -12,10 +12,16 @@ The other combinations are maintained in separate branches:
 
 | Branch | Loader | Minecraft | Java | Requirements |
 |---|---|---|---|---|
-| `26.1.2-neoforge` (this branch) | NeoForge 26.1.x | 26.1.2 | 25 | РІР‚вЂќ |
-| `1.21.1-neoforge` | NeoForge 21.1.x | 1.21.1 | 21 | РІР‚вЂќ |
+| `26.1.2-neoforge` (this branch) | NeoForge 26.1.x | 26.1.2 | 25 | - |
+| `1.21.1-neoforge` | NeoForge 21.1.x | 1.21.1 | 21 | - |
 | `1.21.1-fabric` | Fabric Loader | 1.21.1 | 21 | [Fabric API](https://modrinth.com/mod/fabric-api) |
 | `26.1.2-fabric` | Fabric Loader | 26.1.2 | 25 | [Fabric API](https://modrinth.com/mod/fabric-api) |
+| `26.2-neoforge` | NeoForge 26.2.x | 26.2 | 25 | - |
+| `26.2-fabric` | Fabric Loader | 26.2 | 25 | [Fabric API](https://modrinth.com/mod/fabric-api) |
+| `26.3-neoforge` | NeoForge 26.3.x | 26.3 | 25 | - |
+| `26.3-fabric` | Fabric Loader | 26.3 | 25 | [Fabric API](https://modrinth.com/mod/fabric-api) |
+| `26.4-neoforge` | NeoForge 26.4.x | 26.4 | 25 | - |
+| `26.4-fabric` | Fabric Loader | 26.4 | 25 | [Fabric API](https://modrinth.com/mod/fabric-api) |
 
 ## Features
 
@@ -52,14 +58,14 @@ The default keybinds are `I` for the Item Editor, `N` for the NBT Editor and `R`
 ## What is new in the reboot
 
 - Rewritten for the data component system (Minecraft 1.20.5+): item editing now uses data components instead of NBT
-- Ports for Minecraft 1.21.1 and 26.1.2, on both NeoForge and Fabric
+- Ports for Minecraft 1.21.1, 26.1.2, 26.2, 26.3 and 26.4, on both NeoForge and Fabric
 - An italic toggle in the item editor: control whether renamed items render in italics
 - Fixed item characteristics (renaming, enchantments, attributes and more) that broke with the component migration
 
 ## Credits
 
-- **skyecodes** РІР‚вЂќ original [IBE Editor](https://github.com/skyecodes/IBE-Editor), including the bundled GUAPI and Data Bindings libraries
-- **Emex** РІР‚вЂќ logo
+- **skyecodes** - original [IBE Editor](https://github.com/skyecodes/IBE-Editor), including the bundled GUAPI and Data Bindings libraries
+- **Emex** - logo
 
 ## License
 
