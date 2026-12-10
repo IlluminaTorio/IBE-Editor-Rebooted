@@ -1,0 +1,5 @@
+license="MIT"
+[[mods]]
+modId="ibeeditor_smoketest"
+version="1.0.0"
+displayName="IBE Editor development smoke tests"
